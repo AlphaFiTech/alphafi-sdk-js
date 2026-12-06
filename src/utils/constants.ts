@@ -92,11 +92,14 @@ export const ADMIN = {
 };
 
 /**
- * Original (first-published) Cetus CLMM package id. Upgrades keep this id as the package's
- * identity, so it can be used to look up the latest published version on-chain.
+ * Latest Cetus CLMM package (v16). Calling it in a tx forces Sui to link every Cetus call in that
+ * tx against this version (see `LoopingStrategy.overrideCetusClmmLinkage`). Cetus raises the
+ * minimum allowed version in its `GlobalConfig` on upgrade, so bump this whenever Cetus upgrades;
+ * look it up with the GraphQL query `package(address: <original id>) { address version }` using
+ * the original id `0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb`.
  */
-export const CETUS_CLMM_ORIGINAL_PACKAGE_ID =
-  '0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb';
+export const CETUS_CLMM_LATEST_PACKAGE_ID =
+  '0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd';
 
 export const GLOBAL_CONFIGS = {
   BLUEFIN: '0x03db251ba509a8d5d8777b6338836082335d93eecbdd09a11e190a1cff51c352',

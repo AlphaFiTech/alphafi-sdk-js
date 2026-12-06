@@ -13,7 +13,7 @@ import {
   ALPHALEND_LENDING_PROTOCOL_ID,
   CLOCK_PACKAGE_ID,
   DISTRIBUTOR_OBJECT_ID,
-  CETUS_CLMM_ORIGINAL_PACKAGE_ID,
+  CETUS_CLMM_LATEST_PACKAGE_ID,
   GLOBAL_CONFIGS,
   NAVI_CONFIG,
   POOLS,
@@ -596,7 +596,7 @@ export class LoopingStrategy extends BaseStrategy<
   }
 
   private async collectAndSwapRewards(tx: Transaction) {
-    await this.overrideCetusClmmLinkage(tx);
+    this.overrideCetusClmmLinkage(tx);
     const rewardCoinSet = new Set<string>();
 
     if (this.poolLabel.supplyAsset.name === 'vSUI') {
@@ -694,15 +694,12 @@ export class LoopingStrategy extends BaseStrategy<
    * minimum allowed package version in its shared `GlobalConfig` on upgrade, after which swaps
    * through the pinned version abort in `config::checked_package_version` (code 10). Sui
    * resolves one version per original package per tx, so this direct call to the latest
-   * package (resolved on-chain from the original id, so it tracks Cetus upgrades) pulls those
-   * transitive swap calls forward. Call position within the tx does not matter.
+   * package (`CETUS_CLMM_LATEST_PACKAGE_ID`, which must be bumped when Cetus upgrades) pulls
+   * those transitive swap calls forward. Call position within the tx does not matter.
    */
-  private async overrideCetusClmmLinkage(tx: Transaction) {
-    const latestCetus = await this.context.blockchain.getLatestPackageId(
-      CETUS_CLMM_ORIGINAL_PACKAGE_ID,
-    );
+  private overrideCetusClmmLinkage(tx: Transaction) {
     tx.moveCall({
-      target: `${latestCetus}::config::checked_package_version`,
+      target: `${CETUS_CLMM_LATEST_PACKAGE_ID}::config::checked_package_version`,
       arguments: [tx.object(GLOBAL_CONFIGS.CETUS)],
     });
   }

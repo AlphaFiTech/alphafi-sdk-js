@@ -28,7 +28,6 @@ export class Blockchain {
   gqlClient: SuiGraphQLClient;
   /** gRPC (v2 Core) client for object reads and anything needing a Core-capable client. */
   suiGrpcClient: SuiGrpcClient;
-  private latestPackageCache = new Map<string, { id: string; fetchedAt: number }>();
 
   constructor(options: BlockchainOptions) {
     this.network = options.network;
@@ -202,35 +201,6 @@ export class Blockchain {
     });
 
     return result.data?.object?.asMoveObject?.contents?.json;
-  }
-
-  /**
-   * Resolve the latest published version of a package from its original id (GraphQL
-   * `package(address)` returns the latest version for an original id). Cached briefly, since
-   * upgrades are rare but every transaction build asks.
-   */
-  async getLatestPackageId(originalPackageId: string, maxAgeMs = 5 * 60 * 1000): Promise<string> {
-    const cached = this.latestPackageCache.get(originalPackageId);
-    if (cached && Date.now() - cached.fetchedAt < maxAgeMs) {
-      return cached.id;
-    }
-    const query = graphql(`
-      query getLatestPackage($address: SuiAddress!) {
-        package(address: $address) {
-          address
-        }
-      }
-    `);
-    const result = await this.gqlClient.query({
-      query,
-      variables: { address: originalPackageId },
-    });
-    const id = result.data?.package?.address;
-    if (!id) {
-      throw new Error(`Could not resolve latest package for ${originalPackageId}`);
-    }
-    this.latestPackageCache.set(originalPackageId, { id, fetchedAt: Date.now() });
-    return id;
   }
 
   /** Get multiple objects in batches using GraphQL. */
