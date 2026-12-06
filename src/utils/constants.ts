@@ -91,6 +91,13 @@ export const ADMIN = {
     '0x41b1def47b6259cd7306e049d6500eabb1a984e25558b56eefa9b6c000a038c3',
 };
 
+/**
+ * Original (first-published) Cetus CLMM package id. Upgrades keep this id as the package's
+ * identity, so it can be used to look up the latest published version on-chain.
+ */
+export const CETUS_CLMM_ORIGINAL_PACKAGE_ID =
+  '0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb';
+
 export const GLOBAL_CONFIGS = {
   BLUEFIN: '0x03db251ba509a8d5d8777b6338836082335d93eecbdd09a11e190a1cff51c352',
   CETUS: '0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f',
