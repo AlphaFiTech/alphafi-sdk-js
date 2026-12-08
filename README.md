@@ -108,6 +108,7 @@ const claimTx = await sdk.claim({
 - **Pool Types**: Single-asset pools (SUI, USDC, USDT, etc.)
 - **Strategies**: Regular lending, looping strategies
 - **Special Features**: Support for NAVI-LOOP pools with supply/borrow mechanics
+- **Package Linkage**: NAVI-LOOP deposit/withdraw transactions include a call to the latest Cetus CLMM package (`CETUS_CLMM_LATEST_PACKAGE_ID` in `src/utils/constants.ts`, update it when Cetus upgrades), so reward swaps keep working after Cetus raises its minimum package version
 
 ### Cetus Protocol
 
